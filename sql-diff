@@ -1656,7 +1656,8 @@ remarks:
 
     live = Model().scan(clickhouse_driver.Client(host=host,
         port=port, secure=secure, verify=False,
-        user=credentials[0], password=credentials[1]))
+        user=credentials[0], password=credentials[1],
+        settings={'log_comment': 'sql-diff'}))
 
     repo = Model().read(files)
 

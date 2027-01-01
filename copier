@@ -41,7 +41,7 @@ remarks:
   - typically copy MergeTree to MergeTree
   - dry run makes sense to have Distributed destination
   - dry run still skips on zero source rows so watch out
-  - current USER name recorded as a query log comment for auditing purposes
+  - 'copier: USER' recorded as a query log comment for auditing purposes
 
 example:
 
@@ -80,7 +80,7 @@ EOF
 
 # client config.xml trumps environment variables in vanilla ClickHouse 
 alias client="clickhouse client \
-  -u $user --password '$pswd' --log_comment=$USER -d $database"
+  -u $user --password '$pswd' --log_comment='copier: $USER' -d $database"
 
 # check access through the dedicated user
 if ! client -h $hsrc -q "SELECT 1 FORMAT Null" ; then

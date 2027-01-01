@@ -142,7 +142,8 @@ prints out data flows of recent insert queries
 based on Buffer engine and Materialized View dependencies''')
         sys.exit(2)
 
-    c = Client(host=sys.argv[1], port=9000, user='default', password='')
+    c = Client(host=sys.argv[1], port=9000, user='default', password='',
+        settings={'log_comment': 'active-tables'})
 
     mat_views = get_all_materialized_views(c)
     buffers = get_all_buffer_tables(c)
