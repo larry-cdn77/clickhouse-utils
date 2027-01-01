@@ -49,6 +49,7 @@ class ClickhouseClient:
             "password": self.password,
             "database": self.database,
             "default_format": "JSON",
+            "log_comment": "check-distributed",
         }
 
         resp = requests.post(f"{self.host}:8123/", params=params, data=sql)

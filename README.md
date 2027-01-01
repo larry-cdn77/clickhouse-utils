@@ -8,6 +8,11 @@ ClickHouse Driver library, eg:
 pip3 install clickhouse_driver
 ```
 
+### Auditing
+
+All tools that connect to ClickHouse supply a query log comment with the
+tool name and, in the case of Copier, also the calling OS user name
+
 ## Active Tables
 
 Usage:

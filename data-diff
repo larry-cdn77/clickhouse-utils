@@ -97,7 +97,8 @@ def __main__():
                 raise Exception('bad line: ' + line)
             clusters[split[0]] = clickhouse_driver.Client(
                 host=split[1], port=9000,
-                user=sys.argv[2], password=sys.argv[3])
+                user=sys.argv[2], password=sys.argv[3],
+                settings={'log_comment': 'data-diff'})
     query = sys.argv[4]
 
     collection = execute(clusters, query, origin)
